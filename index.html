@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Free WiFi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="Prank page. A fake Free WiFi connecting screen turns into a cartoon uncle in a doppi who tells the visitor to do their homework.">
+<style>
+  :root {
+    --bg: #0f1b2d;
+    --panel: #ffffff;
+    --ink: #14213d;
+    --accent: #2e7df6;
+    --warn: #ffd23f;
+    --red: #e63946;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    color: #fff;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+    padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+  }
+
+  /* Stage 1: fake wifi connect */
+  #wifi {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 22px; padding: 24px; text-align: center;
+    transition: opacity .35s ease;
+  }
+  #wifi.hide { opacity: 0; pointer-events: none; }
+  .wifi-icon { width: 96px; height: 96px; }
+  #wifi h1 { font-size: 1.6rem; font-weight: 700; }
+  #status { font-size: 1.05rem; opacity: .85; min-height: 1.5em; }
+  .bar { width: min(280px, 80vw); height: 8px; border-radius: 99px; background: rgba(255,255,255,.15); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; }
+
+  /* Stage 2: the uncle */
+  #scene {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    background: #000;
+    opacity: 0; pointer-events: none;
+    transition: opacity .12s;
+  }
+  #scene.on { opacity: 1; pointer-events: auto; }
+  #scene.on.flash { animation: flash .35s steps(2) 2; }
+  @keyframes flash { 50% { background: var(--red); } }
+
+  .uncle-wrap {
+    width: min(92vw, 520px);
+    transform: translateY(105%);
+  }
+  #scene.on .uncle-wrap { animation: pop .45s cubic-bezier(.2,1.6,.4,1) .15s forwards; }
+  @keyframes pop { to { transform: translateY(0); } }
+  .uncle { width: 100%; height: auto; display: block; }
+  #scene.on .uncle { animation: shake .5s ease-in-out .7s 3; transform-origin: 50% 100%; }
+  @keyframes shake { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-2.5deg); } 75% { transform: rotate(2.5deg); } }
+
+  .bubble {
+    position: absolute; top: max(5vh, 24px); left: 50%;
+    transform: translateX(-50%) scale(0);
+    background: var(--panel); color: var(--ink);
+    padding: 16px 26px; border-radius: 22px;
+    font-size: clamp(1.9rem, 9vw, 3.2rem); font-weight: 900; line-height: 1.05; text-align: center;
+    width: max-content; max-width: 90vw;
+    box-shadow: 0 8px 0 rgba(0,0,0,.35);
+  }
+  .bubble::after {
+    content: ""; position: absolute; bottom: -18px; left: 50%; margin-left: -16px;
+    border: 16px solid transparent; border-top-color: var(--panel); border-bottom: 0;
+  }
+  #scene.on .bubble { animation: bubble .35s cubic-bezier(.2,1.6,.4,1) .7s forwards; }
+  @keyframes bubble { to { transform: translateX(-50%) scale(1); } }
+
+  .small {
+    position: absolute; bottom: 14px; left: 0; right: 0; text-align: center;
+    font-size: .95rem; color: rgba(255,255,255,.7);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #scene.on .uncle, #scene.on.flash { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="wifi">
+  <svg class="wifi-icon" viewBox="0 0 24 24" fill="none" stroke="#2e7df6" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+    <path d="M2 8.8a15 15 0 0 1 20 0"/>
+    <path d="M5 12.5a10.5 10.5 0 0 1 14 0"/>
+    <path d="M8.5 16.2a5.5 5.5 0 0 1 7 0"/>
+    <circle cx="12" cy="19.6" r="1.1" fill="#2e7df6" stroke="none"/>
+  </svg>
+  <h1>Free WiFi</h1>
+  <div id="status">Tarmoqqa ulanilmoqda...</div>
+  <div class="bar"><i id="fill"></i></div>
+</div>
+
+<div id="scene" role="alert" aria-live="assertive">
+  <div class="bubble">DARSINGNI<br>QIL! 📚</div>
+  <div class="uncle-wrap">
+    <svg class="uncle" viewBox="0 0 400 420" aria-label="Darsingni qil deyayotgan amaki">
+      <!-- shoulders / chapan -->
+      <path d="M10 420 C20 330 90 300 200 300 C310 300 380 330 390 420 Z" fill="#3b5b3a"/>
+      <path d="M10 420 C20 330 90 300 200 300 C310 300 380 330 390 420 Z" fill="none" stroke="#2a432a" stroke-width="4"/>
+      <path d="M200 300 L200 420" stroke="#e8c14a" stroke-width="6"/>
+      <path d="M150 300 L200 345 L250 300" fill="#f4efe3"/>
+      <!-- neck -->
+      <rect x="170" y="255" width="60" height="55" rx="14" fill="#c98f63"/>
+      <!-- ears -->
+      <ellipse cx="97" cy="185" rx="16" ry="26" fill="#c98f63"/>
+      <ellipse cx="303" cy="185" rx="16" ry="26" fill="#c98f63"/>
+      <!-- head -->
+      <ellipse cx="200" cy="180" rx="105" ry="112" fill="#d9a074"/>
+      <!-- doppi -->
+      <path d="M92 120 C95 50 305 50 308 120 C260 100 140 100 92 120 Z" fill="#111"/>
+      <path d="M92 120 C140 100 260 100 308 120 L308 132 C260 114 140 114 92 132 Z" fill="#f4efe3"/>
+      <g fill="#f4efe3">
+        <path d="M200 66 l10 18 -10 18 -10 -18 z"/>
+        <path d="M150 78 l7 12 -7 12 -7 -12 z"/>
+        <path d="M250 78 l7 12 -7 12 -7 -12 z"/>
+      </g>
+      <!-- angry eyebrows -->
+      <path d="M118 150 L180 172" stroke="#222" stroke-width="12" stroke-linecap="round"/>
+      <path d="M282 150 L220 172" stroke="#222" stroke-width="12" stroke-linecap="round"/>
+      <!-- eyes -->
+      <ellipse cx="150" cy="188" rx="19" ry="14" fill="#fff"/>
+      <ellipse cx="250" cy="188" rx="19" ry="14" fill="#fff"/>
+      <circle cx="154" cy="190" r="8" fill="#222"/>
+      <circle cx="246" cy="190" r="8" fill="#222"/>
+      <!-- nose -->
+      <path d="M200 185 C186 215 184 232 200 236 C216 232 214 215 200 185" fill="#c98f63"/>
+      <!-- mustache -->
+      <path d="M200 244 C170 222 120 240 112 268 C140 262 170 262 200 256 C230 262 260 262 288 268 C280 240 230 222 200 244 Z" fill="#222"/>
+      <!-- mouth -->
+      <path d="M165 284 Q200 322 235 284 Q200 296 165 284 Z" fill="#5a1d1d"/>
+      <rect x="180" y="284" width="40" height="8" fill="#fff"/>
+      <!-- wagging finger -->
+      <g>
+        <rect x="320" y="250" width="26" height="90" rx="13" fill="#d9a074" transform="rotate(12 333 300)"/>
+        <rect x="320" y="330" width="46" height="60" rx="18" fill="#d9a074" transform="rotate(12 343 360)"/>
+      </g>
+    </svg>
+  </div>
+  <div class="small">Wi-Fi yo'q. Darsingni qil 😄</div>
+</div>
+
+<script>
+(function () {
+  var statusEl = document.getElementById("status");
+  var fill = document.getElementById("fill");
+  var wifi = document.getElementById("wifi");
+  var scene = document.getElementById("scene");
+
+  var steps = [
+    [0,   "Tarmoqqa ulanilmoqda..."],
+    [30,  "Parol tekshirilmoqda..."],
+    [65,  "IP manzil olinmoqda..."],
+    [92,  "Deyarli tayyor..."]
+  ];
+  var i = 0;
+
+  function next() {
+    if (i >= steps.length) { reveal(); return; }
+    statusEl.textContent = steps[i][1];
+    fill.style.transition = "width .7s ease";
+    fill.style.width = steps[i][0] + "%";
+    i++;
+    setTimeout(next, 800);
+  }
+
+  function beep() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      var ctx = new Ctx();
+      [0, 0.18].forEach(function (t, n) {
+        var o = ctx.createOscillator();
+        var g = ctx.createGain();
+        o.type = "square";
+        o.frequency.value = n ? 220 : 330;
+        g.gain.value = 0.15;
+        o.connect(g); g.connect(ctx.destination);
+        o.start(ctx.currentTime + t);
+        o.stop(ctx.currentTime + t + 0.16);
+      });
+    } catch (e) { /* sound may be blocked, that's fine */ }
+  }
+
+  function reveal() {
+    fill.style.width = "100%";
+    wifi.classList.add("hide");
+    scene.classList.add("on", "flash");
+    try { if (navigator.vibrate) navigator.vibrate([200, 80, 200]); } catch (e) {}
+    beep();
+  }
+
+  setTimeout(next, 400);
+
+  // Tap anywhere on the uncle to make him shout again
+  scene.addEventListener("click", function () {
+    beep();
+    try { if (navigator.vibrate) navigator.vibrate(150); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
